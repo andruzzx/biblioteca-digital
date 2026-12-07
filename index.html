@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biblioteca Digital</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <h1>📚 Biblioteca Digital</h1>
+      <p class="subtitle">Sua biblioteca pessoal de leitura</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="reading-now" class="reading-now" hidden>
+      <h2>Lendo agora</h2>
+      <div id="reading-now-list" class="reading-list"></div>
+    </section>
+
+    <section class="toolbar">
+      <input type="search" id="search-input" placeholder="Buscar por título ou autor..." aria-label="Buscar livros">
+      <div class="toolbar-row">
+        <select id="filter-status" aria-label="Filtrar por status">
+          <option value="all">Todos os status</option>
+          <option value="want">Quero ler</option>
+          <option value="reading">Lendo</option>
+          <option value="finished">Lido</option>
+        </select>
+        <select id="sort-select" aria-label="Ordenar">
+          <option value="recent">Mais recentes</option>
+          <option value="title">Título (A–Z)</option>
+          <option value="author">Autor (A–Z)</option>
+          <option value="progress">Progresso</option>
+        </select>
+        <button id="filter-fav" class="btn btn-ghost" aria-pressed="false">♥ Favoritos</button>
+        <button id="add-book-btn" class="btn btn-primary">+ Adicionar livro</button>
+      </div>
+    </section>
+
+    <section id="shelf" class="shelf" aria-live="polite"></section>
+    <p id="empty-state" class="empty-state" hidden>Nenhum livro encontrado. Tente outra busca ou adicione um livro novo.</p>
+    <p id="stats" class="stats"></p>
+  </main>
+
+  <!-- Modal: adicionar livro -->
+  <div id="add-modal" class="modal" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Adicionar livro</h2>
+        <button class="btn-close" data-close="add-modal" aria-label="Fechar">✕</button>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-tab="tab-search">Buscar no catálogo</button>
+        <button class="tab" data-tab="tab-manual">Manual</button>
+        <button class="tab" data-tab="tab-upload">Enviar arquivo</button>
+      </div>
+
+      <div id="tab-search" class="tab-panel">
+        <div class="search-row">
+          <input type="search" id="catalog-query" placeholder="Título ou autor...">
+          <button id="catalog-search-btn" class="btn btn-primary">Buscar</button>
+        </div>
+        <p id="catalog-status" class="hint"></p>
+        <ul id="catalog-results" class="catalog-results"></ul>
+      </div>
+
+      <div id="tab-manual" class="tab-panel" hidden>
+        <form id="manual-form" class="form">
+          <label>Título * <input type="text" id="manual-title" required></label>
+          <label>Autor <input type="text" id="manual-author"></label>
+          <div class="form-row">
+            <label>Ano <input type="number" id="manual-year" min="0" max="2100"></label>
+            <label>Total de páginas <input type="number" id="manual-pages" min="1" max="100000"></label>
+          </div>
+          <button type="submit" class="btn btn-primary">Adicionar à estante</button>
+        </form>
+      </div>
+
+      <div id="tab-upload" class="tab-panel" hidden>
+        <form id="upload-form" class="form">
+          <label>Arquivo (PDF ou EPUB) *
+            <input type="file" id="upload-file" accept=".pdf,.epub,application/pdf,application/epub+zip" required>
+          </label>
+          <p class="hint">O arquivo fica guardado no seu navegador. PDFs abrem no leitor do app; EPUBs ficam salvos para baixar.</p>
+          <label>Título * <input type="text" id="upload-title" required></label>
+          <label>Autor <input type="text" id="upload-author"></label>
+          <div class="form-row">
+            <label>Ano <input type="number" id="upload-year" min="0" max="2100"></label>
+            <label>Total de páginas <input type="number" id="upload-pages" min="1" max="100000"></label>
+          </div>
+          <button type="submit" class="btn btn-primary">Adicionar com arquivo</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: detalhes do livro -->
+  <div id="detail-modal" class="modal" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="detail-heading">Livro</h2>
+        <button class="btn-close" data-close="detail-modal" aria-label="Fechar">✕</button>
+      </div>
+      <div id="detail-body"></div>
+    </div>
+  </div>
+
+  <!-- Modal: leitor de arquivo -->
+  <div id="viewer-modal" class="modal" hidden>
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h2 id="viewer-title">Leitor</h2>
+        <button class="btn-close" data-close="viewer-modal" aria-label="Fechar">✕</button>
+      </div>
+      <div id="viewer-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
