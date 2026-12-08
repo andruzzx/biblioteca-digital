@@ -364,6 +364,10 @@ h2 { font-size: 1.25rem; margin: 0 0 0.75rem; }
   color: #fff8ec;
 }
 
+.tab-panel[hidden] {
+  display: none;
+}
+
 .tab-panel { display: flex; flex-direction: column; gap: 0.75rem; }
 
 .search-row { display: flex; gap: 0.5rem; }
