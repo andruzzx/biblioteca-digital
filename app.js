@@ -22,6 +22,12 @@ var SEED_BOOKS = [
   { title: 'Legião Estrangeira', author: 'Clarice Lispector', year: 1964, totalPages: 208, coverId: 598136 },
   { title: 'Felicidade clandestina', author: 'Clarice Lispector', year: 1971, totalPages: 164, coverId: 8604579 },
   { title: 'Uma Aprendizagem ou O Livro dos Prazeres', author: 'Clarice Lispector', year: 1969, totalPages: 91, coverId: 8005536 },
+  { title: 'A Descoberta do Mundo', author: 'Clarice Lispector', year: 1984, totalPages: 781, coverId: 12369501 },
+  { title: 'Perto do Coração Selvagem', author: 'Clarice Lispector', year: 1944, totalPages: 198, coverId: 13786858 },
+  { title: 'An apprenticeship, or, The book of delights', author: 'Clarice Lispector', year: 1973, totalPages: 151, coverId: 7958146 },
+  { title: 'Laços de família', author: 'Clarice Lispector', year: 1960, totalPages: 156, coverId: 4493253 },
+  // Assis Brasil
+  { title: 'Clarice Lispector', author: 'Assis Brasil', year: 1969, totalPages: 148, coverId: null },
   // C. S. Lewis
   { title: 'As Crônicas de Nárnia - Volume Único', author: 'C. S. Lewis', year: 2005, totalPages: null, coverId: 12749826 },
   { title: 'Cristianismo Puro e Simples', author: 'C. S. Lewis', year: 1952, totalPages: 191, coverId: 6538891 },
@@ -30,7 +36,26 @@ var SEED_BOOKS = [
   { title: 'O Grande Abismo', author: 'C. S. Lewis', year: 1945, totalPages: 128, coverId: 6984074 },
   { title: 'Surpreendido pela Alegria', author: 'C. S. Lewis', year: 1955, totalPages: 238, coverId: 9184545 },
   { title: 'A Abolição do Homem', author: 'C. S. Lewis', year: 1943, totalPages: 121, coverId: 6379595 },
-  { title: 'Cartas de um Diabo a seu Aprendiz', author: 'C. S. Lewis', year: 1942, totalPages: 160, coverId: 9779 }
+  { title: 'Cartas de um Diabo a seu Aprendiz', author: 'C. S. Lewis', year: 1942, totalPages: 160, coverId: 9779 },
+  // Franz Kafka
+  { title: 'A Metamorfose', author: 'Franz Kafka', year: 2017, totalPages: 104, coverId: 13219431 },
+  { title: 'Um Artista da Fome', author: 'Franz Kafka', year: 1998, totalPages: 121, coverId: 15249984 },
+  { title: 'O Processo', author: 'Franz Kafka', year: 2000, totalPages: 253, coverId: 15111337 },
+  { title: 'Carta ao Pai', author: 'Franz Kafka', year: 2024, totalPages: 152, coverId: 15183085 },
+  { title: 'O Castelo', author: 'Franz Kafka', year: 1926, totalPages: 384, coverId: 12605605 },
+  { title: 'Na Colônia Penal', author: 'Franz Kafka', year: 1998, totalPages: 88, coverId: 15249974 },
+  { title: 'Os Melhores Contos', author: 'Franz Kafka', year: 1961, totalPages: 201, coverId: null },
+  // Hermann Hesse
+  { title: 'Sidarta', author: 'Hermann Hesse', year: 1922, totalPages: null, coverId: 14517651 },
+  // Sun Tzu
+  { title: 'A Arte da Guerra', author: 'Sun Tzu', year: 2022, totalPages: 102, coverId: 15111161 },
+  // Mario Sergio Cortella
+  { title: 'Ética e Vergonha na Cara', author: 'Mario Sergio Cortella', year: 2014, totalPages: 112, coverId: 10315768 },
+  // Clóvis de Barros Filho
+  { title: 'A Vida que Vale a Pena Ser Vivida', author: 'Clóvis de Barros Filho e Arthur Meucci', year: 2010, totalPages: 208, coverId: null },
+  { title: 'Somos Todos Canalhas', author: 'Clóvis de Barros Filho', year: null, totalPages: null, coverId: null },
+  // Antoine de Saint-Exupéry
+  { title: 'O Pequeno Príncipe', author: 'Antoine de Saint-Exupéry', year: 1943, totalPages: 96, coverId: 15231561 }
 ];
 
 var books = [];
